@@ -1,0 +1,65 @@
+01 KICK   1  180.0 ms  punchy synthwave kick
+02 KICK   2   98.0 ms  tight electro kick
+03 KICK   3  125.0 ms  distorted darkwave kick
+04 KICK   4  179.8 ms  808-flavoured boom
+05 KICK   5   31.2 ms  micro click kick
+06 KICK   6  130.0 ms  Linn-style kick
+07 KICK   7   62.5 ms  industrial clank kick
+08 KICK   8  125.0 ms  Simmons kick
+09 KICK   9  252.0 ms  long saturated boom
+10 KICK  10  174.0 ms  kick with dark room tail
+11 SNR    1  156.2 ms  tight synthwave snare
+12 SNR    2  268.0 ms  gated-reverb snare
+13 SNR    3  204.0 ms  crisp Linn-style snare
+14 SNR    4  316.0 ms  big gated snare + clap
+15 SNR    5  500.0 ms  huge 80s gated snare
+16 SNR    6  306.0 ms  bit-crushed darkwave snare
+17 SNR    7   62.5 ms  short electro snare
+18 SNR    8  265.6 ms  Simmons snare
+19 SNR    9  434.0 ms  industrial ring-mod snare
+20 SNR   10  220.0 ms  noise snare, dark tail
+21 RIM    1   50.0 ms  crisp rim (metronome click)
+22 RIM    2  390.0 ms  rim in gated plate
+23 HAT   CL   56.0 ms  closed hat (808 metal)
+24 HAT   MD  286.0 ms  medium hat
+25 HAT   OP  486.0 ms  open hat
+26 TOM1   L  625.0 ms  Simmons low tom
+27 TOM1   M  806.0 ms  Simmons tom
+28 TOM1   H  806.0 ms  Simmons tom  (same sample as 27)
+29 TOM2   L  336.0 ms  gated-reverb tom
+30 TOM2   M  336.0 ms  gated-reverb tom  (same sample as 29)
+31 TOM2   H  336.0 ms  gated-reverb tom  (same sample as 29)
+32 TOM3   L  346.0 ms  distorted darkwave tom
+33 TOM3   M  346.0 ms  distorted darkwave tom  (same sample as 32)
+34 TOM3   H  204.0 ms  tight high tom
+35 TOM4   L  375.0 ms  FM electro tom
+36 TOM4   M  375.0 ms  FM electro tom  (same sample as 35)
+37 TOM4   H  375.0 ms  FM electro tom  (same sample as 35)
+38 CRSH   1  937.5 ms  bright synthetic crash
+39 CRSH   2 1000.0 ms  dark wide crash
+40 RIDE      781.2 ms  FM ride with bell
+41 CHOKE     302.0 ms  choked crash
+42 CLAPS     314.0 ms  synthwave clap
+43 FINGER     93.8 ms  finger snap
+44 CONGA  1   94.0 ms  808 conga
+45 CONGA  2   38.0 ms  glass tick
+46 CONGA  3   46.0 ms  hollow wood block
+47 CONGA  4   36.0 ms  metal blip
+48 VISL      900.0 ms  metallic rattle
+49 GUIR   1  282.0 ms  synthetic guiro
+50 GUIR   2   84.0 ms  short scrape
+51 CABASA     66.0 ms  noise shaker
+52 TAMB      194.0 ms  tambourine
+53 HITS      375.0 ms  dark A-minor stab
+54 TRIANG L  450.0 ms  FM chime
+55 TRIANG H  450.0 ms  FM chime  (same sample as 54)
+56 COWBL     102.0 ms  808 cowbell
+57 CLAVE      22.0 ms  808 clave
+58 WHISL     160.0 ms  laser pew
+59 SKWK   L  187.5 ms  down zap
+60 SKWK   H  109.4 ms  up blip
+61 TIMB   L  230.0 ms  metal timbale low
+62 TIMB   H  266.0 ms  metal timbale high
+63 AGOG   L  202.0 ms  FM agogo bell
+64 AGOG   H  202.0 ms  FM agogo bell  (same sample as 63)
+65 CHOP      280.0 ms  darkwave stutter chop

@@ -1,0 +1,24 @@
+# Akai copyrighted material: dump your own chips
+/ROM/
+/samples/
+/Akai XR10 Service Manual.pdf
+
+# Only the bank selector board is published
+/kicad/*
+!/kicad/xr10_bank_adapter/
+!/kicad/gen_bank_schematic.py
+
+# Reference copy of another project
+/ddd_editor/
+
+# KiCad local state and backups
+*-backups/
+.history/
+*.kicad_prl
+*.lck
+fp-info-cache
+
+# Local tooling
+.claude/
+.DS_Store
+__pycache__/

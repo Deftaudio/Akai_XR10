@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR-10 ROM Tools</title>
+<link rel="stylesheet" href="css/xr10.css">
+<script src="js/jszip.min.js"></script>
+<script src="js/aiff.js"></script>
+<script src="js/flac.js"></script>
+<script src="js/resample_sinc.js"></script>
+<script src="js/xr10_rom.js"></script>
+<script src="js/xr10_app.js"></script>
+</head>
+<body>
+<header>
+  <div><span class="logo">XR-10 ROM Tools</span><span class="subtitle">Akai XR-10 wave ROM · 65 sounds · SST39SF040 / 27C400</span></div>
+  <nav aria-label="Project">
+    <button onclick="de('open_files').click()" title="Audio files, ROM images or a project ZIP">Open files…</button>
+    <button onclick="de('open_folder').click()" title="A folder of WAVs named 01_KICK_1.wav … 65_CHOP.wav">Open folder…</button>
+    <button onclick="saveProjectZip()">Save project ZIP…</button>
+    <button onclick="de('help_dialog').showModal()">Help</button>
+  </nav>
+</header>
+
+<main>
+  <details class="panel" id="settings_panel">
+    <summary>Conversion settings <span class="muted" id="settings_summary"></span></summary>
+    <div class="toolbar">
+      <label title="Sounds longer than their window: fade them out inside it, cut them with a short fade, or speed them up (raises the pitch; tune it back down on the XR-10)">Fit long sounds
+        <select id="set_fit">
+          <option value="fade">Fade to fit</option>
+          <option value="cut">Cut</option>
+          <option value="pitch">Pitch to fit</option>
+        </select>
+      </label>
+      <label>Decay curve
+        <select id="set_curve" title="Shape of fade-to-fit and of fades drawn with the D handle">
+          <option value="exp">Exponential</option>
+          <option value="linear">Linear</option>
+          <option value="sox">Parabolic</option>
+        </select>
+      </label>
+      <label>Dither
+        <select id="set_dither">
+          <option value="tpdf">Triangular</option>
+          <option value="rpdf">Rectangular</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="set_normalize" checked> Normalize to</label>
+      <input class="numeric" id="set_norm" type="number" step="0.1" max="0" value="-1" aria-label="Normalize level in dBFS"><span class="muted">dBFS</span>
+      <label>Silence trim <input class="numeric" id="set_silence" type="number" step="0.01" min="0" max="50" value="0.2"> %</label>
+      <label title="Minimum fade-in for every new sound">Fade in <input class="numeric" id="set_fadein" type="number" min="0" max="10000" value="2"> samples</label>
+      <label title="Minimum fade-out for every new sound">Fade out <input class="numeric" id="set_fadeout" type="number" min="0" max="10000" value="64"> samples</label>
+      <button onclick="resetSettings()">Defaults</button>
+    </div>
+  </details>
+
+  <section class="panel" aria-labelledby="map_heading">
+    <div class="section-heading">
+      <h2 id="map_heading">Wave ROM</h2>
+      <span class="muted" id="map_summary"></span>
+      <span class="spacer"></span>
+      <button onclick="de('open_u3').click()" title="flash_U3_LO.bin: the low-byte flash image (PCM0-7)">Load U3 · LO…</button>
+      <button onclick="de('open_u4').click()" title="flash_U4_HI.bin: the high-byte flash image (PCM8-15)">Load U4 · HI…</button>
+    </div>
+    <div class="rom-map" id="rom_map" aria-label="Wave ROM map: one block per sound window"></div>
+    <div class="rom-map-legend"><span>IC8 · lower 512 KB</span><span>IC9 · upper 512 KB</span></div>
+  </section>
+
+  <nav class="section-tabs" id="section_tabs" role="tablist" aria-label="Sound groups"></nav>
+
+  <section class="panel group" id="group_panel" aria-labelledby="group_heading">
+    <div class="section-heading">
+      <h1 id="group_heading">Kicks</h1>
+      <span class="muted" id="group_summary"></span>
+      <span class="spacer"></span>
+      <button onclick="de('add_files').click()" title="Fills this group's windows that have no new sound yet">Add sounds…</button>
+      <button onclick="clearGroup()">Clear group</button>
+    </div>
+    <ol class="sounds" id="sound_list"></ol>
+    <div class="dropzone" id="dropzone">Drop a file on a sound to replace it. Files named <code>07_KICK_7.wav</code>, <code>07.wav</code> or <code>KICK 7.wav</code> go to their sound wherever they are dropped; other files fill this group's free windows. ROM images and project ZIPs can be dropped too.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="out_heading">
+    <div class="section-heading"><h2 id="out_heading">Flash images</h2><span class="muted">for the bank adapter's two SST39SF040 chips</span></div>
+    <div class="toolbar">
+      <button class="accent" onclick="saveFlash(['flash_U3_LO.bin', 'flash_U4_HI.bin'])">Save U3 + U4</button>
+      <button onclick="saveFlash(['flash_U3_LO.bin'])">Save U3 · LO</button>
+      <button onclick="saveFlash(['flash_U4_HI.bin'])">Save U4 · HI</button>
+    </div>
+    <table class="checksums" id="checksums" aria-label="Checksums to compare with the programmer"></table>
+    <ul class="stats" id="out_stats" aria-label="What this bank changes"></ul>
+  </section>
+  <p id="app_status" role="status" aria-live="polite">Ready.</p>
+</main>
+
+<footer><span>XR-10 ROM Tools · 0.1.0</span><span>Firmware V2.2 sample table · 16-bit PCM at 32 kHz · 1 MB</span></footer>
+
+<input type="file" id="open_files" hidden multiple accept=".wav,.aif,.aiff,.aifc,.flac,.mp3,.ogg,.m4a,.bin,.rom,.zip">
+<input type="file" id="add_files" hidden multiple accept=".wav,.aif,.aiff,.aifc,.flac,.mp3,.ogg,.m4a">
+<input type="file" id="replace_file" hidden accept=".wav,.aif,.aiff,.aifc,.flac,.mp3,.ogg,.m4a">
+<input type="file" id="open_u3" hidden accept=".bin,.rom">
+<input type="file" id="open_u4" hidden accept=".bin,.rom">
+<input type="file" id="open_folder" hidden webkitdirectory>
+
+<dialog id="help_dialog">
+  <h2>Making an XR-10 sound bank</h2>
+  <p>The XR-10 firmware has a fixed table of where each of its 65 sounds starts and how long it may be. This editor keeps that table, so the bank works with the stock firmware: every new sound is <strong>fitted into its original window</strong>. Some sounds share a window (TOM2 L · M · H, TRIANG L · H …): they play the same sample and the XR-10 tunes them apart.</p>
+  <p><strong>Start</strong> by loading what the windows should hold before your changes: the factory dumps (IC8 and IC9) or a 1 MB image through <strong>Open files…</strong>, or a previous custom bank with <strong>Load U3 · LO…</strong> and <strong>Load U4 · HI…</strong> (one at a time; the bank appears once both are loaded). Sounds you don't replace stay as loaded, bit for bit. Without a ROM, untouched windows are silent.</p>
+  <p><strong>Add sounds</strong> by dropping a file on a sound row, or drop many at once: files named <code>07_KICK_7.wav</code>, <code>07.wav</code> or <code>KICK 7.wav</code> find their own window; others fill the free windows of the open group. <strong>Open folder…</strong> loads a whole kit, such as the 65 WAVs written by <code>synth_xr10_bank.py</code>. WAV, AIFF, FLAC and browser-supported formats work at any sample rate.</p>
+  <p><strong>Conversion:</strong> mix to mono, trim leading silence, resample to 32 kHz, normalize, fit into the window, then 16-bit with dither.</p>
+  <p><strong>Fitting</strong> a sound that is longer than its window: <em>Fade to fit</em> fades it out over the second half of the window so it ends naturally; <em>Cut</em> keeps it at full level and ends with a short fade; <em>Pitch to fit</em> speeds it up so all of it fits, which raises the pitch by the shown amount; turn that sound's tune down on the XR-10 to compensate. Choose the default in Conversion settings, or per sound.</p>
+  <p><strong>Envelope.</strong> Each waveform has handles: <em>A</em> (fade-in length), <em>D</em> (where your fade-out starts) and <em>End</em> (end the sound early; the rest of the window is silent). Drag them or type ms values. A hollow D shows where fade-to-fit starts. Click a waveform to play it, double-click (or ↺) to reset.</p>
+  <p><strong>Output.</strong> <em>U3 · LO</em> and <em>U4 · HI</em> are the two SST39SF040 images for the bank adapter; always burn both from the same build. The factory IC8/IC9 chips stay as they are. Compare the checksums with your programmer after burning; the list below them shows what the bank changes. <strong>Save project ZIP</strong> keeps sources, settings and the flash images.</p>
+  <p><strong>Keys:</strong> 1–9 and 0 play the sounds of the open group; Escape stops.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>
