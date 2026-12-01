@@ -10,7 +10,7 @@ the factory sound it replaces used to be.
 
 | Part                                                   | What it is                                                                      |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| [`xr10_bank_adapter`](kicad/xr10_bank_adapter)         | Schematics for the bank selector PCB                                            |
+| [`xr10_bank_adapter`](xr10_bank_adapter)               | Schematics for the bank selector PCB                                            |
 | [`xr10_editor`](xr10_editor)                           | Browser editor: drop in your own sounds, save the two flash images              |
 | [`tools`](tools)                                       | Python scripts: extract the factory sounds, build banks, synthesize a demo bank |
 | [`banks/synthwave_darkwave`](banks/synthwave_darkwave) | A complete 65-sound bank synthesized from scratch, ready to burn                |
@@ -76,8 +76,6 @@ Board: 86.3 × 59.6 mm, 2 layers, through-hole only.
 
 With nothing connected to J2 neither bank is enabled; for bench tests, put a jumper
 on pins 1–2 (factory) or 2–3 (custom).
-
-
 
 ### Installation
 
