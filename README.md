@@ -79,6 +79,8 @@ on pins 1–2 (factory) or 2–3 (custom).
 
 ### Installation
 
+Step-by-step guide with photos: [`docs/INSTALLATION.md`](docs/INSTALLATION.md). In short:
+
 1. Power the XR-10 off and take IC8 and IC9 out of their sockets (if your main
    board has them soldered in, desolder them and fit 40-pin sockets). Note which
    chip came from which position.
