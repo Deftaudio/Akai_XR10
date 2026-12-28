@@ -127,7 +127,8 @@ Fit the remaining parts in this order:
 2. **U1, U2** (40-pin sockets) and **U3, U4** (32-pin sockets). All notches point to
    the rear, away from the *deftaudio* logo.
 3. **C1–C4** (100 nF). Either way round.
-4. **J2**. You see a pin header on a photo. We recommend soldering leads directly. With a pin header and dupont pins it gets tight when closing. 
+4. **J2**. You see a pin header on a photo. We recommend soldering leads directly. With a pin header and dupont pins it gets tight when closing.
+   Solder the leads after the power test in step 5, before you fit the board in step 6; the wiring is in step 7.
 5. **C5** (10 µF). **This one has polarity:** the longer **+** lead goes in the hole
    nearest the board edge. Bend the leads and lay the capacitor flat, as shown.
 
@@ -245,7 +246,7 @@ Switch off and unplug before touching anything inside.
 | Symptom                                                       | Likely cause                                                                                                                                                                     |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Blank display or no start                                     | Short circuit, a chip fitted backwards, or a plug one pin out. Unplug the expansion board; if the XR-10 still doesn't start, check the main board sockets and front panel cables |
-| No sound or noise in both banks                               | Switch cable off J2, or ground not on the middle terminal                                                                                                                        |
+| No sound or noise in both banks                               | Broken solder joint or loose cable at J2 or the switch, or ground not on the middle terminal                                                                                                                        |
 | Factory fine, custom is loud noise                            | U3 and U4 swapped, or from different builds                                                                                                                                      |
 | Custom silent or noisy                                        | Flash chip blank or badly seated                                                                                                                                                 |
 | Custom fine, factory wrong                                    | U1 or U2 badly seated, or the two swapped                                                                                                                                        |

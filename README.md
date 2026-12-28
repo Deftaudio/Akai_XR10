@@ -88,8 +88,7 @@ Step-by-step guide with photos: [`docs/INSTALLATION.md`](docs/INSTALLATION.md). 
 3. Fit the chip from IC8 into U1 and the chip from IC9 into U2.
 4. Burn the custom bank into U3 and U4 (below), fit them, and plug the board into the
    IC8 and IC9 sockets.
-5. Only change banks with the XR-10 switched off; it reads the new samples after
-   power-up.
+5. Select a bank with the switch. You can change banks while the XR-10 is running.
 
 ## Making a custom bank
 
