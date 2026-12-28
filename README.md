@@ -11,7 +11,7 @@ the factory sound it replaces used to be.
 | Part                                                   | What it is                                                                      |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | [`xr10_bank_adapter`](xr10_bank_adapter)               | Schematics for the bank selector PCB                                            |
-| [`xr10_editor`](xr10_editor)                           | Browser editor: drop in your own sounds, save the two flash images              |
+| [`xr10_editor`](xr10_editor)                           | [Browser editor](https://deftaudio.github.io/Akai_XR10/xr10_editor/index.html): drop in your own sounds, save the two flash images |
 | [`tools`](tools)                                       | Python scripts: extract the factory sounds, build banks, synthesize a demo bank |
 | [`banks/synthwave_darkwave`](banks/synthwave_darkwave) | A complete 65-sound bank synthesized from scratch, ready to burn                |
 
@@ -94,8 +94,8 @@ Step-by-step guide with photos: [`docs/INSTALLATION.md`](docs/INSTALLATION.md). 
 
 ### Browser editor (no install)
 
-Open [`xr10_editor/index.html`](xr10_editor/index.html) in Chrome, Edge, Firefox
-or Safari.
+**[Open the XR-10 editor](https://deftaudio.github.io/Akai_XR10/xr10_editor/index.html)** in Chrome, Edge, Firefox or Safari. Your files stay
+on your computer; nothing is uploaded.
 
 1. **Open files…** with your factory dumps (IC8 + IC9, any order; they are recognised
    by content). Sounds you don't replace stay factory, bit for bit. To edit an

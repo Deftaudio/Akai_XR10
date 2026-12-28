@@ -1,7 +1,7 @@
 # XR-10 ROM Tools
 
-Browser editor for custom Akai XR-10 wave ROMs. Runs locally in Chrome, Edge,
-Firefox or Safari; no install, no server.
+Browser editor for custom Akai XR-10 wave ROMs. Runs in Chrome, Edge, Firefox or
+Safari; no install. Your files stay on your computer; nothing is uploaded.
 
 The XR-10 firmware (V2.2) has a fixed table of where each of its 65 sounds starts
 in the wave ROM and how long it may be. The editor keeps that table, so a bank works
@@ -11,10 +11,7 @@ apart).
 
 ## Run
 
-Open `index.html` (double-click, or drag it into the browser). Chrome cannot read
-folders *dropped* on a page opened from disk; use **Open folder…** for those. To
-host it, any static server works, e.g. `python3 -m http.server 8765` from the
-project folder, then open `/xr10_editor/`.
+**[Open the XR-10 editor](https://deftaudio.github.io/Akai_XR10/xr10_editor/index.html)**
 
 ## Typical session
 

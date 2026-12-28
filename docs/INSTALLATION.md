@@ -231,7 +231,7 @@ Route the cable clear of the heatsink, which gets hot.
 2. Turn the volume down. Select the **factory** bank, switch on and play some sounds.
    Try both a kick and a hi-hat: they come from different ROM chips.
 
-3. Switch off, select the **custom** bank, switch on and play the same sounds.
+3. Flip the switch to the **custom** bank and play the same sounds.
 
 4. Switch off and unplug. Lower the top case and check that no cable is trapped above the expansion board and that the case closes without force.
    
@@ -260,7 +260,7 @@ Switch off and unplug before touching anything inside.
 - **Going back to stock:** remove the board and put the factory chips straight into the
   main board: 0D2 in IC8, 0D3 in IC9.
 - **Changing the custom sounds:** make new images with the
-  [XR-10 editor](../xr10_editor/README.md), then burn `flash_U3_LO.bin` into U3 and
+  [XR-10 editor](https://deftaudio.github.io/Akai_XR10/xr10_editor/index.html), then burn `flash_U3_LO.bin` into U3 and
   `flash_U4_HI.bin` into U4. Always replace both.
 - **Firmware:** custom banks are built for the sample table of firmware V2.2. Some
   units have an older version, such as V2.1, on the label of IC2. 
